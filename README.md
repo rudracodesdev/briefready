@@ -41,4 +41,4 @@ briefready/
 In accordance with event rules on **Submission Integrity** and **General Rules (#6, #7, #10)**:
 - **Third-Party Libraries / Boilerplate:** None. All HTML, CSS, and JavaScript modules (`index.html`, `styles.css`, `samples.js`, `analyzer.js`, `app.js`) were authored specifically for BriefReady with zero external runtime libraries or templates.
 - **External Services / Data:** None. All processing executes locally in client-side browser memory; user inputs are never transmitted externally.
-- **AI Assistance Disclosure:** AI coding assistance was used during the official build window to help structure the multi-file codebase, refine deterministic regex/clause parsing rules, and draft documentation. All logic, edge-case testing, and product workflows were reviewed, verified, and tested by the team.
+- **AI Assistance Disclosure:** AI coding assistance was used during the official build window to help structure the multi-file codebase, refine deterministic regex/clause parsing rules, and draft documentation. All logic, edge-case testing, and product workflows were reviewed, verified, and tested by Rudra Pratap Jena (solo developer).
