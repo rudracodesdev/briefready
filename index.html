@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BriefReady — Zero-Assumption Project Brief Review</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("briefready-theme");
+        if (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) t = "dark";
+        if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">BR</div>
+        <div>
+          <div class="brand-title-row">
+            <h1 class="brand-title">BriefReady</h1>
+            <span class="brand-badge">Zero-Assumption Scoping</span>
+          </div>
+          <p class="brand-subtitle">Turn ambiguous client emails &amp; chats into cited, editable project briefs without silent guesswork</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btn-theme-toggle" class="btn btn-topbar-ghost btn-sm" aria-label="Toggle dark or light mode" title="Switch theme">
+          <span id="theme-icon" aria-hidden="true">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+        <span class="local-pill" title="Runs 100% in your browser with no external servers or API keys">
+          <span class="local-dot" aria-hidden="true"></span> Local &amp; Private
+        </span>
+        <button type="button" id="btn-integrity-modal" class="btn btn-topbar-ghost btn-sm" title="View methodology &amp; submission disclosure">
+          Rules &amp; Disclosure
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-workspace">
+    <!-- Input & Sample Controls -->
+    <section class="input-card" aria-labelledby="input-heading">
+      <div class="section-header-row">
+        <div>
+          <h2 id="input-heading" class="section-title">Paste Client Project Request</h2>
+          <p class="section-desc">Paste an email, Slack message, or WhatsApp request. BriefReady quotes explicit facts verbatim and marks open gaps <code>To be confirmed</code>.</p>
+        </div>
+        <div class="sample-bar" aria-label="Load sample requests">
+          <span class="sample-label">Quick load:</span>
+          <div id="sample-buttons" class="sample-buttons"></div>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="textarea-wrap">
+          <label for="request-input" class="sr-only">Project request text</label>
+          <textarea
+            id="request-input"
+            rows="3"
+            placeholder="Paste a client message here — e.g. 'Build a modern website quickly' or an email with features, dates, and budget..."
+          ></textarea>
+          <div class="input-footer">
+            <span id="input-meta" class="meta-text">0 words · 0 characters</span>
+            <div class="input-cta-group">
+              <button type="button" id="btn-clear" class="btn btn-ghost btn-sm">Clear</button>
+              <button type="button" id="btn-analyze" class="btn btn-primary">Review Request &amp; Build Brief</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="validation-banner" class="validation-banner hidden" role="alert"></p>
+    </section>
+
+    <!-- Interactive Empty State Showcase (Shown before first analysis) -->
+    <section id="empty-state-panel" class="empty-state-panel" aria-label="How BriefReady works">
+      <div class="how-it-works-strip">
+        <div class="step-card">
+          <span class="step-num">01</span>
+          <div>
+            <h3>Separate Facts from Guesses</h3>
+            <p>Extracts deliverables, features, dates, ownership, and constraints with exact clickable source quotes.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">02</span>
+          <div>
+            <h3>Flag Vague Words &amp; TBCs</h3>
+            <p>Highlights subjective words like <em>"modern"</em> or <em>"ASAP"</em> and keeps unsettled items explicitly <code>To be confirmed</code>.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">03</span>
+          <div>
+            <h3>Ask &amp; Re-Audit Client Reply</h3>
+            <p>Copy ranked <code>P1–P3</code> questions, paste the client's reply back in, and auto-upgrade open gaps into cited facts.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-header">
+        <h3 class="showcase-title">Or launch a sample scenario to see the review workspace in action</h3>
+      </div>
+      <div id="empty-sample-cards" class="empty-sample-cards"></div>
+    </section>
+
+    <!-- Re-Audit Delta Banner -->
+    <div id="reaudit-banner" class="reaudit-banner hidden" role="status"></div>
+
+    <!-- Summary Metrics & Readiness Bar -->
+    <section id="summary-strip" class="summary-strip hidden" aria-label="Audit summary">
+      <div class="stats-group">
+        <button type="button" class="stat-pill stat-confirmed" data-stat-filter="Confirmed" title="View Confirmed items">
+          <span class="stat-value" id="stat-confirmed">0</span>
+          <span class="stat-label">Confirmed</span>
+        </button>
+        <button type="button" class="stat-pill stat-unclear" data-stat-filter="Unclear" title="View Unclear items">
+          <span class="stat-value" id="stat-unclear">0</span>
+          <span class="stat-label">Unclear</span>
+        </button>
+        <button type="button" class="stat-pill stat-missing" data-stat-filter="Missing" title="View Missing items">
+          <span class="stat-value" id="stat-missing">0</span>
+          <span class="stat-label">Missing</span>
+        </button>
+        <button type="button" id="btn-stat-vague" class="stat-pill stat-vague" title="Jump to Flagged Vague Wording">
+          <span class="stat-value" id="stat-vague">0</span>
+          <span class="stat-label">Vague Terms</span>
+        </button>
+      </div>
+
+      <div class="readiness-box" aria-label="Brief readiness score">
+        <div class="readiness-top">
+          <span class="readiness-title">Brief Readiness</span>
+          <span id="readiness-text" class="readiness-value">0%</span>
+        </div>
+        <div class="readiness-track">
+          <div id="readiness-bar-fill" class="readiness-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <button type="button" id="btn-copy-questions-top" class="btn btn-secondary btn-sm">Copy Questions</button>
+        <button type="button" id="btn-copy-brief-top" class="btn btn-secondary btn-sm">Copy Brief</button>
+        <button type="button" id="btn-download-md" class="btn btn-ghost btn-sm">Export .md</button>
+      </div>
+    </section>
+
+    <!-- Main Side-by-Side Workspace -->
+    <section id="review-workspace" class="workspace-grid hidden" aria-label="Project brief review workspace">
+      <!-- LEFT COLUMN: Sticky Original Wording + Vague Term Flags + Client Reply Re-Audit -->
+      <aside class="panel original-panel" aria-labelledby="original-heading">
+        <div class="panel-header">
+          <div>
+            <span class="panel-eyebrow">Source Evidence</span>
+            <h2 id="original-heading" class="panel-title">Original Request Wording</h2>
+            <p class="panel-sub">Click any quote badge on the right to highlight its exact phrase here.</p>
+          </div>
+          <button type="button" id="btn-clear-highlight" class="btn btn-ghost btn-xs hidden">Clear highlight</button>
+        </div>
+
+        <div id="highlighted-request-box" class="original-quote-box" tabindex="0" aria-label="Annotated original request"></div>
+
+        <div id="vague-section" class="vague-section">
+          <div class="subpanel-header">
+            <h3 class="subpanel-title">Flagged Vague Wording</h3>
+            <span id="vague-count-pill" class="mini-pill">0</span>
+          </div>
+          <div id="vague-list" class="vague-list"></div>
+        </div>
+
+        <!-- Client Follow-Up Reply Re-Audit Loop -->
+        <div class="reply-section">
+          <div class="reply-header-row">
+            <div>
+              <span class="reply-badge">2-Way Loop</span>
+              <h3 class="subpanel-title" style="margin:2px 0 0;">Client Follow-Up Reply</h3>
+            </div>
+            <button type="button" id="btn-fill-sample-reply" class="btn btn-accent-soft btn-xs hidden">Load Sample Reply</button>
+          </div>
+          <p class="panel-sub" style="margin-bottom:8px;">Paste the client's answers below to re-audit and upgrade <em>To be confirmed</em> fields into cited facts.</p>
+          <label for="reply-input" class="sr-only">Client follow-up reply</label>
+          <textarea
+            id="reply-input"
+            rows="3"
+            class="reply-textarea"
+            placeholder="Paste the client's reply here and click Re-Audit..."
+          ></textarea>
+          <div id="reply-loop-status" class="reply-loop-status hidden" role="status"></div>
+          <div class="reply-actions">
+            <button type="button" id="btn-clear-reply" class="btn btn-ghost btn-xs">Clear Reply</button>
+            <button type="button" id="btn-reaudit-reply" class="btn btn-primary btn-xs">Re-Audit with Reply</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN: Workspace Navigation Tabs + Interactive Panels -->
+      <div class="right-column">
+        <div class="workspace-nav-bar">
+          <div class="workspace-tabs" role="tablist" aria-label="Review workspace sections">
+            <button type="button" class="ws-tab active" data-ws-tab="audit" role="tab" aria-selected="true">
+              Requirement Audit <span id="tab-count-audit" class="tab-count">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="brief" role="tab" aria-selected="false">
+              Brief &amp; Checklist <span id="tab-count-tbc" class="tab-count tab-count-amber">0 TBC</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="questions" role="tab" aria-selected="false">
+              Client Questions <span id="tab-count-questions" class="tab-count">0</span>
+            </button>
+          </div>
+          <button type="button" id="btn-toggle-all-panels" class="btn btn-ghost btn-xs" title="Show all sections stacked or switch to tabbed view">
+            Expand All Sections
+          </button>
+        </div>
+
+        <!-- PANEL 1: Audit Breakdown -->
+        <article id="ws-panel-audit" class="panel ws-panel" aria-labelledby="audit-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="audit-heading" class="panel-title">Requirement Audit (Confirmed vs. Unclear vs. Missing)</h2>
+              <p class="panel-sub">Every Confirmed and Unclear item cites the exact phrase from the client's message.</p>
+            </div>
+            <div class="filter-tabs" role="tablist" aria-label="Filter findings by status">
+              <button type="button" class="filter-tab active" data-filter="All">All</button>
+              <button type="button" class="filter-tab" data-filter="Confirmed">Confirmed</button>
+              <button type="button" class="filter-tab" data-filter="Unclear">Unclear</button>
+              <button type="button" class="filter-tab" data-filter="Missing">Missing</button>
+            </div>
+          </div>
+          <div id="findings-list" class="findings-list"></div>
+        </article>
+
+        <!-- PANEL 2: Editable Draft Brief & Deliverables Checklist -->
+        <div id="ws-panel-brief" class="ws-panel ws-panel-stack hidden">
+          <article class="panel" aria-labelledby="brief-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="brief-heading" class="panel-title">Editable Draft Project Brief</h2>
+                <p class="panel-sub">Built strictly from confirmed details. Unresolved items stay marked <strong>To be confirmed</strong>.</p>
+              </div>
+              <div class="panel-actions">
+                <button type="button" id="btn-reset-brief" class="btn btn-ghost btn-xs">Reset Edits</button>
+                <button type="button" id="btn-copy-brief" class="btn btn-secondary btn-xs">Copy Brief &amp; Checklist</button>
+              </div>
+            </div>
+            <div id="editable-brief-fields" class="brief-fields"></div>
+          </article>
+
+          <article class="panel" aria-labelledby="checklist-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="checklist-heading" class="panel-title">Deliverables &amp; Scope Checklist</h2>
+                <p class="panel-sub">Verify confirmed items, promote resolved items, edit text inline, or add custom deliverables.</p>
+              </div>
+            </div>
+            <ul id="checklist-items" class="checklist-items"></ul>
+            <form id="add-checklist-form" class="add-item-form">
+              <label for="new-checklist-input" class="sr-only">Add checklist item</label>
+              <input type="text" id="new-checklist-input" placeholder="Add a custom deliverable or confirmation item..." />
+              <button type="submit" class="btn btn-secondary btn-sm">Add Item</button>
+            </form>
+          </article>
+        </div>
+
+        <!-- PANEL 3: Prioritised Client Questions -->
+        <article id="ws-panel-questions" class="panel ws-panel hidden" aria-labelledby="questions-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="questions-heading" class="panel-title">Prioritised Questions for the Client</h2>
+              <p class="panel-sub">Edit or toggle questions below, then copy and send to clarify open decisions before starting work.</p>
+            </div>
+            <button type="button" id="btn-copy-questions" class="btn btn-primary btn-sm">Copy Questions for Client</button>
+          </div>
+          <ol id="questions-list" class="questions-list"></ol>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Rules & Submission Integrity Disclosure Modal -->
+  <dialog id="integrity-dialog" class="modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <h2>BriefReady Design Principles &amp; Submission Disclosure</h2>
+        <button type="button" id="btn-close-modal" class="btn btn-ghost btn-sm" aria-label="Close modal">Close</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Zero-Hallucination Guarantee:</strong> BriefReady runs 100% locally in your browser using deterministic phrase-offset extraction and coordinated clause parsing. It never invents page counts, deadlines, budgets, or features that were not written by the client.</p>
+        <p><strong>Evidence Traceability:</strong> Every <em>Confirmed</em> and <em>Unclear</em> finding preserves the exact character offsets of its source phrase in the original message or client reply. Unsettled fields default explicitly to <code>To be confirmed</code>.</p>
+        <p><strong>Privacy &amp; No Integrations Required:</strong> Client requests never leave your browser—no external API keys, tracking scripts, or cloud storage are required.</p>
+        <p><strong>Submission Integrity Disclosure:</strong> Built with standard HTML5, CSS3, and Vanilla ES6+ JavaScript with zero third-party runtime dependencies. Full disclosure of tools and AI drafting assistance is documented in <code>README.md</code> and <code>ROUND_1_PLAN.md</code>.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="samples.js"></script>
+  <script src="analyzer.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

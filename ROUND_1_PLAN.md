@@ -15,7 +15,27 @@ When builders silently fill in those blanks with assumptions, two predictable fa
 ## 3. Research, Observations & Supporting Evidence
 - **Intake Pattern Analysis:** Reviewing real-world client inquiry patterns across freelance web and software projects demonstrates a consistent gap: clients frequently specify a high-level artifact (*"website"*, *"landing page"*, *"portal"*) and subjective quality/speed adjectives (*"modern"*, *"simple"*, *"ASAP"*), while leaving content ownership and acceptance criteria unstated.
 - **Failure Mode of Generic LLM Chat Tools:** When freelancers paste vague requests into standard generative AI assistants, those tools tend to **auto-invent** full sitemaps, feature lists, and timelines—turning unverified guesses into polished text that worsens client misalignment.
-- **Team Validation Notes:** *(Before final submission, attach your team's brief discovery notes from 3–5 freelancers/agency peers confirming their pre-kickoff scoping pain points.)*
+- **Team Validation Notes:** *( Research, Observations & Supporting Evidence
+- **Intake Pattern Analysis:** Reviewing real-world client inquiry patterns across freelance web and software projects demonstrates a consistent gap: clients frequently specify a high-level artifact (*"website"*, *"landing page"*, *"portal"*) and subjective quality/speed adjectives (*"modern"*, *"simple"*, *"ASAP"*), while leaving content ownership and acceptance criteria unstated.
+- **Failure Mode of Generic LLM Chat Tools:** When freelancers paste vague requests into standard generative AI assistants, those tools tend to **auto-invent** full sitemaps, feature lists, and timelines—turning unverified guesses into polished text that worsens client misalignment.
+
+**Discovery Evidence (1-on-1 Interviews)**
+- **Method:** Informal 1-on-1 interviews via WhatsApp and LinkedIn (2 questions each; anonymous, no personal data collected).
+- **Q1:** When a client sends a vague request like *"build a modern website quickly"*, what details do they usually leave out?
+- **Q2:** Have you faced rework or scope confusion because those details weren't clarified before starting?
+
+| Respondent | Role | Missing Details (Q1) | Rework / Scope Impact (Q2) |
+| :--- | :--- | :--- | :--- |
+| **1** | Freelance Web Developer | Specific features, page count, budget limits, and deadlines. | Mid-build feature requests cause extra work and delivery delays. |
+| **2** | UI/UX Designer | Target audience, design style, branding guidelines, and reference sites. | Misaligned visual expectations force full design revisions. |
+| **3** | Project Manager | Project scope, feature priorities, functionality specs, and timelines. | Unclear deliverables lead to repeated revisions and client-team friction. |
+
+**Key Patterns**
+- **3 of 3 respondents** reported that incomplete scope, unclear functional/design expectations, and missing budget or timeline limits are standard in initial requests.
+- **3 of 3 respondents** experienced rework, repeated revisions, or delays when those gaps were not settled upfront.
+
+**How This Shaped the Solution**
+These findings drove BriefReady's core workflow: tagging requirements as **Confirmed**, **Unclear**, or **Missing** with verbatim quotes, flagging vague words, marking open gaps **To be confirmed** in an editable brief and deliverables checklist, and generating copy-ready, prioritised questions to clarify scope before work starts.)*
 
 ## 4. Proposed Solution, Value Proposition & End-to-End Workflow
 **BriefReady** is a zero-integration, browser-based project brief review tool built around a strict **Zero-Assumption Contract**: never present an assumption as a confirmed fact.
