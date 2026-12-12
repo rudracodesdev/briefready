@@ -1,44 +1,29 @@
-# BriefReady — Project Brief Review & Clarification Tool
+# BriefReady — Zero-Assumption Project Scoping & Sign-Off Studio
 
-BriefReady turns raw, ambiguous client project requests (from chat, Slack, or email) into a structured, verifiable, editable project brief without inventing unstated assumptions.
+BriefReady converts ambiguous client emails, Slack threads, and WhatsApp messages into cited, editable project briefs, conflict alerts, and client sign-off summaries—running locally in the browser with no external API keys.
 
-## Key Capabilities
-1. **Side-by-Side Source Traceability:** Displays the exact original project request alongside the review with interactive phrase-offset highlighting.
-2. **General-Purpose Extraction Across 5 Dimensions:** Extracts Deliverables & Scope, Features & Functionality (via both domain matchers and a coordinated-clause parser for unseen prompts), Timeline & Dates (including ISO/numeric dates and quarters), Responsibilities & Content Ownership, and Constraints & Definition of Done (multi-currency budgets, tech stack, and acceptance criteria).
-3. **Strict Status Labeling (`Confirmed` / `Unclear` / `Missing`):** Every `Confirmed` and `Unclear` finding cites its verbatim phrase from the request; absent decisions are marked `Missing`.
-4. **Vague Wording Detector:** Flags subjective or open-ended terms (`modern`, `simple`, `quickly`, `ASAP`, `clean`, `sleek`, `etc.`) and explains the exact decision left open.
-5. **Zero-Hallucination Editable Brief & Synchronized Checklist:** Populates confirmed fields strictly from cited text, marks unresolved fields `To be confirmed`, allows one-click promotion of resolved items, and exports formatted Markdown (`.md`) or clipboard text.
-6. **Prioritised Client Questions (`P1` / `P2` / `P3`) + Follow-Up Reply Re-Audit:** Generates copy-ready clarification questions and lets the user paste the client's reply back in to automatically re-audit and upgrade `To be confirmed` fields into cited facts.
+## Live Demo
+- Production App: https://briefready-dusky.vercel.app
+- Repository: https://github.com/rudracodesdev/briefready
 
-## Multi-File Project Structure
-```text
-briefready/
-├── index.html        # Semantic HTML5 layout, split-pane workspace & Client Reply Re-Audit UI
-├── styles.css        # Responsive, print-ready design system with distinct Confirmed/Unclear/Missing badges
-├── samples.js        # Benchmark snippet, realistic email/Slack samples & unseen B2B portal test case
-├── analyzer.js       # Deterministic, zero-hallucination phrase & coordinated-clause extraction engine
-├── app.js            # Interactive UI state, inline editing, checklist-brief sync, highlighting & export
-├── README.md         # Quick start, architecture overview, live demo script & integrity disclosure
-└── ROUND_1_PLAN.md   # Complete Round 1 submission document aligned with the 100-point rubric
-```
+## Complete Feature List
+- Saved Multi-Project Local Workspace: Saves multiple client projects, threads, brief edits, and checklists in localStorage across page reloads.
+- Domain-Specific Audit Profiles: Tunes scope rules and checklists for Web / App Development, UI / UX Design, or Content / Marketing.
+- Deterministic Requirement Audit: Classifies scoping dimensions into Confirmed, Unclear, or Missing with clickable verbatim quote offsets.
+- Multi-Turn Client Thread & Version Diffs (v1 -> v2 -> v3): Logs sequential client replies, resolves To be confirmed fields automatically, and tracks readiness deltas per round.
+- Contradiction & Scope-Creep Conflict Detector: Flags direct clashes between urgent timelines, tight budgets, missing brand assets, complex features, and v2+ scope additions, with 1-click trade-off question generation.
+- Vague-Wording Detector: Highlights subjective qualifiers ("modern", "quickly", "ASAP", "simple") inline with risk explanations.
+- Editable Draft Brief & Synced Deliverables Checklist: Defaults unstated items explicitly to To be confirmed and syncs manual confirmations with Open Decisions.
+- Prioritised Client Questions (P1-P3): Editable, toggleable clarification questions ready to copy in one click.
+- P1-Gated Client Sign-Off Export: Generates a formatted stakeholder sign-off document (copy or print-to-PDF) with an automated blocker check for unresolved P1 questions, TBC sections, and high-risk conflicts.
+- Persistent Dark / Light Mode: Theme switcher persisted in localStorage.
 
-## Quick Start (Zero Dependencies)
-- Open `index.html` directly in any modern browser (Chrome, Firefox, Edge, Safari), **or**
-- Serve locally with any static server:
-  ```bash
-  npx serve .
-  # or
-  python3 -m http.server 8080
-  ```
-- No API keys, backend servers, or external network requests are required.
+## Technical Architecture
+- Stack: Standard HTML5, CSS3 (CSS Custom Properties for Light/Dark theming), and modular Vanilla ES6+ JavaScript with zero third-party runtime dependencies.
+- Files: index.html, styles.css, analyzer.js, samples.js, app.js.
 
-## Live Judge Demo Walkthrough (2 Minutes)
-1. Click **"Example: Modern Website Quickly"** to test the canonical benchmark input (`"Build a modern website quickly"`). Point out how BriefReady refuses to guess page counts or dates, flags `"modern"` and `"quickly"`, and marks missing fields `To be confirmed`.
-2. Click **"Load Sample Reply"** in the bottom-left *Client Follow-Up Reply* box to demonstrate how pasting a client's answers re-audits the combined conversation and upgrades `To be confirmed` items into verbatim cited facts.
-3. Paste any custom unseen prompt (or click **"Unseen Prompt: B2B Client Portal"**) to demonstrate general-purpose feature, ISO date (`2026-12-20`), and multi-currency (`€4,500`) extraction.
-
-## Submission Integrity & Tool Disclosure
-In accordance with event rules on **Submission Integrity** and **General Rules (#6, #7, #10)**:
-- **Third-Party Libraries / Boilerplate:** None. All HTML, CSS, and JavaScript modules (`index.html`, `styles.css`, `samples.js`, `analyzer.js`, `app.js`) were authored specifically for BriefReady with zero external runtime libraries or templates.
-- **External Services / Data:** None. All processing executes locally in client-side browser memory; user inputs are never transmitted externally.
-- **AI Assistance Disclosure:** AI coding assistance was used during the official build window to help structure the multi-file codebase, refine deterministic regex/clause parsing rules, and draft documentation. All logic, edge-case testing, and product workflows were reviewed, verified, and tested by Rudra Pratap Jena (solo developer).
+## Running Locally
+1. Clone the repository:
+   git clone https://github.com/rudracodesdev/briefready.git
+   cd briefready
+2. Open index.html directly in a browser or serve locally with python -m http.server 8080.

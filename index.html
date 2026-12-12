@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BriefReady — Zero-Assumption Project Brief Review</title>
+  <title>BriefReady — Zero-Assumption Project Scoping &amp; Sign-Off Studio</title>
   <link rel="stylesheet" href="styles.css" />
   <script>
     (function () {
@@ -25,7 +25,7 @@
             <h1 class="brand-title">BriefReady</h1>
             <span class="brand-badge">Zero-Assumption Scoping</span>
           </div>
-          <p class="brand-subtitle">Turn ambiguous client emails &amp; chats into cited, editable project briefs without silent guesswork</p>
+          <p class="brand-subtitle">Turn ambiguous client threads into cited briefs, conflict checks, and sign-off sheets locally</p>
         </div>
       </div>
       <div class="topbar-actions">
@@ -33,7 +33,7 @@
           <span id="theme-icon" aria-hidden="true">🌙</span>
           <span id="theme-label">Dark</span>
         </button>
-        <span class="local-pill" title="Runs 100% in your browser with no external servers or API keys">
+        <span class="local-pill" title="Runs locally in your browser with no external servers or API keys">
           <span class="local-dot" aria-hidden="true"></span> Local &amp; Private
         </span>
         <button type="button" id="btn-integrity-modal" class="btn btn-topbar-ghost btn-sm" title="View methodology &amp; submission disclosure">
@@ -43,17 +43,55 @@
     </div>
   </header>
 
+  <!-- Persistent Multi-Project Workspace Bar (Improvement 1) -->
+  <section class="workspace-storage-bar" aria-label="Saved project workspace">
+    <div class="container storage-bar-inner">
+      <div class="storage-left">
+        <span class="storage-eyebrow">Saved Workspace</span>
+        <label for="project-title-input" class="sr-only">Project name</label>
+        <input
+          type="text"
+          id="project-title-input"
+          class="project-title-input"
+          value="Client Scoping #1"
+          placeholder="Project or client name..."
+        />
+        <span id="project-save-badge" class="save-status-pill">Saved locally</span>
+      </div>
+      <div class="storage-right">
+        <label for="saved-projects-select" class="sr-only">Switch saved project</label>
+        <select id="saved-projects-select" class="saved-projects-select" title="Switch between saved client projects"></select>
+        <button type="button" id="btn-new-project" class="btn btn-secondary btn-xs">+ New</button>
+        <button type="button" id="btn-save-project" class="btn btn-accent-soft btn-xs">Save</button>
+        <button type="button" id="btn-delete-project" class="btn btn-ghost btn-xs" title="Delete current saved project">Delete</button>
+      </div>
+    </div>
+  </section>
+
   <main class="container main-workspace">
-    <!-- Input & Sample Controls -->
+    <!-- Input, Domain Profile & Sample Controls -->
     <section class="input-card" aria-labelledby="input-heading">
       <div class="section-header-row">
         <div>
-          <h2 id="input-heading" class="section-title">Paste Client Project Request</h2>
-          <p class="section-desc">Paste an email, Slack message, or WhatsApp request. BriefReady quotes explicit facts verbatim and marks open gaps <code>To be confirmed</code>.</p>
+          <h2 id="input-heading" class="section-title">Paste Initial Client Request (v1)</h2>
+          <p class="section-desc">Paste an email, Slack message, or WhatsApp request. BriefReady cites explicit facts verbatim and marks open gaps <code>To be confirmed</code>.</p>
         </div>
-        <div class="sample-bar" aria-label="Load sample requests">
-          <span class="sample-label">Quick load:</span>
-          <div id="sample-buttons" class="sample-buttons"></div>
+
+        <div class="controls-cluster">
+          <!-- Domain-Specific Audit Profile Switcher (Improvement 3) -->
+          <div class="profile-bar" role="group" aria-label="Domain audit profile">
+            <span class="sample-label">Audit Profile:</span>
+            <div class="profile-pills">
+              <button type="button" class="profile-pill active" data-profile="web">Web / App Dev</button>
+              <button type="button" class="profile-pill" data-profile="design">UI / UX Design</button>
+              <button type="button" class="profile-pill" data-profile="content">Content / Marketing</button>
+            </div>
+          </div>
+
+          <div class="sample-bar" aria-label="Load sample requests">
+            <span class="sample-label">Quick load:</span>
+            <div id="sample-buttons" class="sample-buttons"></div>
+          </div>
         </div>
       </div>
 
@@ -83,28 +121,28 @@
         <div class="step-card">
           <span class="step-num">01</span>
           <div>
-            <h3>Separate Facts from Guesses</h3>
-            <p>Extracts deliverables, features, dates, ownership, and constraints with exact clickable source quotes.</p>
+            <h3>Multi-Turn Thread &amp; Version Diffs</h3>
+            <p>Log client replies across <code>v1 → v2 → v3</code>, auto-resolve TBC items, and keep projects saved across reloads.</p>
           </div>
         </div>
         <div class="step-card">
           <span class="step-num">02</span>
           <div>
-            <h3>Flag Vague Words &amp; TBCs</h3>
-            <p>Highlights subjective words like <em>"modern"</em> or <em>"ASAP"</em> and keeps unsettled items explicitly <code>To be confirmed</code>.</p>
+            <h3>Catch Contradictions &amp; Scope Creep</h3>
+            <p>Flags clashes between tight deadlines, small budgets, complex features, and mid-thread scope additions.</p>
           </div>
         </div>
         <div class="step-card">
           <span class="step-num">03</span>
           <div>
-            <h3>Ask &amp; Re-Audit Client Reply</h3>
-            <p>Copy ranked <code>P1–P3</code> questions, paste the client's reply back in, and auto-upgrade open gaps into cited facts.</p>
+            <h3>Domain Profiles &amp; Sign-Off Gate</h3>
+            <p>Tunes checks to Web, Design, or Content work and gates Client Sign-Off export until <code>P1</code> blockers are settled.</p>
           </div>
         </div>
       </div>
 
       <div class="showcase-header">
-        <h3 class="showcase-title">Or launch a sample scenario to see the review workspace in action</h3>
+        <h3 class="showcase-title">Or launch a sample scenario to test the multi-turn workspace</h3>
       </div>
       <div id="empty-sample-cards" class="empty-sample-cards"></div>
     </section>
@@ -127,6 +165,10 @@
           <span class="stat-value" id="stat-missing">0</span>
           <span class="stat-label">Missing</span>
         </button>
+        <button type="button" id="btn-stat-conflicts" class="stat-pill stat-conflict" title="Jump to Scope & Constraint Conflicts">
+          <span class="stat-value" id="stat-conflicts">0</span>
+          <span class="stat-label">Conflicts</span>
+        </button>
         <button type="button" id="btn-stat-vague" class="stat-pill stat-vague" title="Jump to Flagged Vague Wording">
           <span class="stat-value" id="stat-vague">0</span>
           <span class="stat-label">Vague Terms</span>
@@ -147,23 +189,35 @@
         <button type="button" id="btn-copy-questions-top" class="btn btn-secondary btn-sm">Copy Questions</button>
         <button type="button" id="btn-copy-brief-top" class="btn btn-secondary btn-sm">Copy Brief</button>
         <button type="button" id="btn-download-md" class="btn btn-ghost btn-sm">Export .md</button>
+        <button type="button" id="btn-open-signoff" class="btn btn-signoff btn-sm">
+          Client Sign-Off <span id="signoff-gate-pill" class="gate-mini-pill">Check</span>
+        </button>
       </div>
     </section>
 
     <!-- Main Side-by-Side Workspace -->
     <section id="review-workspace" class="workspace-grid hidden" aria-label="Project brief review workspace">
-      <!-- LEFT COLUMN: Sticky Original Wording + Vague Term Flags + Client Reply Re-Audit -->
+      <!-- LEFT COLUMN: Sticky Thread Evidence + Version Diffs + Vague Terms + Multi-Turn Reply Logger -->
       <aside class="panel original-panel" aria-labelledby="original-heading">
         <div class="panel-header">
           <div>
-            <span class="panel-eyebrow">Source Evidence</span>
-            <h2 id="original-heading" class="panel-title">Original Request Wording</h2>
+            <span class="panel-eyebrow">Source Evidence Thread</span>
+            <h2 id="original-heading" class="panel-title">Client Thread Transcript</h2>
             <p class="panel-sub">Click any quote badge on the right to highlight its exact phrase here.</p>
           </div>
           <button type="button" id="btn-clear-highlight" class="btn btn-ghost btn-xs hidden">Clear highlight</button>
         </div>
 
-        <div id="highlighted-request-box" class="original-quote-box" tabindex="0" aria-label="Annotated original request"></div>
+        <div id="highlighted-request-box" class="original-quote-box" tabindex="0" aria-label="Annotated client thread"></div>
+
+        <!-- Version History & Diff Timeline (Improvement 1) -->
+        <div class="thread-history-section">
+          <div class="subpanel-header">
+            <h3 class="subpanel-title">Version Timeline &amp; Diffs</h3>
+            <span id="thread-version-pill" class="mini-pill mini-pill-blue">v1</span>
+          </div>
+          <div id="thread-history-list" class="thread-history-list"></div>
+        </div>
 
         <div id="vague-section" class="vague-section">
           <div class="subpanel-header">
@@ -173,27 +227,27 @@
           <div id="vague-list" class="vague-list"></div>
         </div>
 
-        <!-- Client Follow-Up Reply Re-Audit Loop -->
+        <!-- Multi-Turn Client Follow-Up Reply Logger -->
         <div class="reply-section">
           <div class="reply-header-row">
             <div>
-              <span class="reply-badge">2-Way Loop</span>
-              <h3 class="subpanel-title" style="margin:2px 0 0;">Client Follow-Up Reply</h3>
+              <span class="reply-badge">Multi-Turn Loop</span>
+              <h3 class="subpanel-title" style="margin:2px 0 0;">Log Next Client Reply</h3>
             </div>
             <button type="button" id="btn-fill-sample-reply" class="btn btn-accent-soft btn-xs hidden">Load Sample Reply</button>
           </div>
-          <p class="panel-sub" style="margin-bottom:8px;">Paste the client's answers below to re-audit and upgrade <em>To be confirmed</em> fields into cited facts.</p>
+          <p class="panel-sub" style="margin-bottom:8px;">Paste the client's next response to log a new version (<code>v2</code>, <code>v3</code>...), resolve TBC fields, and check for scope creep.</p>
           <label for="reply-input" class="sr-only">Client follow-up reply</label>
           <textarea
             id="reply-input"
             rows="3"
             class="reply-textarea"
-            placeholder="Paste the client's reply here and click Re-Audit..."
+            placeholder="Paste client's reply here and click Log Reply &amp; Re-Audit..."
           ></textarea>
           <div id="reply-loop-status" class="reply-loop-status hidden" role="status"></div>
           <div class="reply-actions">
-            <button type="button" id="btn-clear-reply" class="btn btn-ghost btn-xs">Clear Reply</button>
-            <button type="button" id="btn-reaudit-reply" class="btn btn-primary btn-xs">Re-Audit with Reply</button>
+            <button type="button" id="btn-clear-reply" class="btn btn-ghost btn-xs">Clear Box</button>
+            <button type="button" id="btn-reaudit-reply" class="btn btn-primary btn-xs">Log Reply &amp; Re-Audit</button>
           </div>
         </div>
       </aside>
@@ -204,6 +258,9 @@
           <div class="workspace-tabs" role="tablist" aria-label="Review workspace sections">
             <button type="button" class="ws-tab active" data-ws-tab="audit" role="tab" aria-selected="true">
               Requirement Audit <span id="tab-count-audit" class="tab-count">0</span>
+            </button>
+            <button type="button" class="ws-tab" data-ws-tab="conflicts" role="tab" aria-selected="false">
+              Scope Conflicts <span id="tab-count-conflicts" class="tab-count tab-count-red">0</span>
             </button>
             <button type="button" class="ws-tab" data-ws-tab="brief" role="tab" aria-selected="false">
               Brief &amp; Checklist <span id="tab-count-tbc" class="tab-count tab-count-amber">0 TBC</span>
@@ -222,7 +279,7 @@
           <div class="panel-header">
             <div>
               <h2 id="audit-heading" class="panel-title">Requirement Audit (Confirmed vs. Unclear vs. Missing)</h2>
-              <p class="panel-sub">Every Confirmed and Unclear item cites the exact phrase from the client's message.</p>
+              <p class="panel-sub">Tuned to your active domain profile. Every Confirmed and Unclear item cites exact client wording.</p>
             </div>
             <div class="filter-tabs" role="tablist" aria-label="Filter findings by status">
               <button type="button" class="filter-tab active" data-filter="All">All</button>
@@ -234,7 +291,18 @@
           <div id="findings-list" class="findings-list"></div>
         </article>
 
-        <!-- PANEL 2: Editable Draft Brief & Deliverables Checklist -->
+        <!-- PANEL 2: Contradiction & Scope-Creep Conflict Detector (Improvement 2) -->
+        <article id="ws-panel-conflicts" class="panel ws-panel hidden" aria-labelledby="conflicts-heading">
+          <div class="panel-header">
+            <div>
+              <h2 id="conflicts-heading" class="panel-title">Contradiction &amp; Scope-Creep Conflict Detector</h2>
+              <p class="panel-sub">Cross-checks feature complexity, deadlines, budgets, asset readiness, and scope additions across turns.</p>
+            </div>
+          </div>
+          <div id="conflicts-list" class="conflicts-list"></div>
+        </article>
+
+        <!-- PANEL 3: Editable Draft Brief & Deliverables Checklist -->
         <div id="ws-panel-brief" class="ws-panel ws-panel-stack hidden">
           <article class="panel" aria-labelledby="brief-heading">
             <div class="panel-header">
@@ -266,12 +334,12 @@
           </article>
         </div>
 
-        <!-- PANEL 3: Prioritised Client Questions -->
+        <!-- PANEL 4: Prioritised Client Questions -->
         <article id="ws-panel-questions" class="panel ws-panel hidden" aria-labelledby="questions-heading">
           <div class="panel-header">
             <div>
               <h2 id="questions-heading" class="panel-title">Prioritised Questions for the Client</h2>
-              <p class="panel-sub">Edit or toggle questions below, then copy and send to clarify open decisions before starting work.</p>
+              <p class="panel-sub">Edit or toggle questions below (including conflict trade-offs), then copy and send to close open gaps.</p>
             </div>
             <button type="button" id="btn-copy-questions" class="btn btn-primary btn-sm">Copy Questions for Client</button>
           </div>
@@ -284,6 +352,35 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- Client Sign-Off Export Gate Modal (Improvement 3) -->
+  <dialog id="signoff-dialog" class="modal modal-wide">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div>
+          <span class="panel-eyebrow">Client Approval Gate</span>
+          <h2>Client Scope Sign-Off Summary</h2>
+        </div>
+        <button type="button" id="btn-close-signoff" class="btn btn-ghost btn-sm">Close</button>
+      </div>
+
+      <div id="signoff-gate-banner" class="signoff-gate-banner"></div>
+
+      <div id="signoff-override-row" class="signoff-override-row hidden">
+        <label class="override-label">
+          <input type="checkbox" id="signoff-override-check" />
+          <span>Acknowledge unresolved P1 blockers / conflicts and unlock conditional sign-off export</span>
+        </label>
+      </div>
+
+      <pre id="signoff-preview-box" class="signoff-preview-box"></pre>
+
+      <div class="modal-footer-actions">
+        <button type="button" id="btn-copy-signoff" class="btn btn-secondary btn-sm">Copy Sign-Off Document</button>
+        <button type="button" id="btn-print-signoff" class="btn btn-primary btn-sm">Print / Save Sign-Off PDF</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Rules & Submission Integrity Disclosure Modal -->
   <dialog id="integrity-dialog" class="modal">
     <div class="modal-inner">
@@ -292,10 +389,9 @@
         <button type="button" id="btn-close-modal" class="btn btn-ghost btn-sm" aria-label="Close modal">Close</button>
       </div>
       <div class="modal-body">
-        <p><strong>Zero-Hallucination Guarantee:</strong> BriefReady runs 100% locally in your browser using deterministic phrase-offset extraction and coordinated clause parsing. It never invents page counts, deadlines, budgets, or features that were not written by the client.</p>
-        <p><strong>Evidence Traceability:</strong> Every <em>Confirmed</em> and <em>Unclear</em> finding preserves the exact character offsets of its source phrase in the original message or client reply. Unsettled fields default explicitly to <code>To be confirmed</code>.</p>
-        <p><strong>Privacy &amp; No Integrations Required:</strong> Client requests never leave your browser—no external API keys, tracking scripts, or cloud storage are required.</p>
-        <p><strong>Submission Integrity Disclosure:</strong> Built with standard HTML5, CSS3, and Vanilla ES6+ JavaScript with zero third-party runtime dependencies. Full disclosure of tools and AI drafting assistance is documented in <code>README.md</code> and <code>ROUND_1_PLAN.md</code>.</p>
+        <p><strong>Zero-Assumption Architecture:</strong> BriefReady runs locally in your browser using deterministic phrase-offset extraction, cross-constraint conflict rules, and domain-tuned checklists. It never invents page counts, deadlines, budgets, or features that were not written by the client.</p>
+        <p><strong>Round 3 Capabilities:</strong> (1) Persistent multi-project local storage with multi-turn <code>v1 → v2 → v3</code> version diffs, (2) Contradiction &amp; Scope-Creep Conflict Detector across requirements and turns, and (3) Domain-specific audit profiles (Web/App, UI/UX, Content) paired with a P1-gated Client Sign-Off export.</p>
+        <p><strong>Privacy &amp; Offline Ready:</strong> All client threads and saved projects remain inside your browser's <code>localStorage</code> with no external servers or API keys.</p>
       </div>
     </div>
   </dialog>
